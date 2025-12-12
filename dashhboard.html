@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Sortasi Buah</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1> Dashboard Sortasi Buah (Realtime) </h1>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Data Realtime</h2>
+        <p>Warna: <span id="warna">-</span></p>
+        <p>Nilai Sensor: <span id="nilai">-</span></p>
+        <p>Timestamp: <span id="timestamp">-</span></p>
+    </div>
+
+    <div class="card">
+        <h2>Grafik 100 Data Terakhir</h2>
+        <img id="chart" src="/chart.png">
+    </div>
+
+</div>
+
+<script>
+    // SSE Realtime Listener
+    const evtSource = new EventSource("/stream");
+
+    evtSource.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+
+        document.getElementById("warna").innerText = data.warna;
+        document.getElementById("nilai").innerText = data.nilai;
+        document.getElementById("timestamp").innerText = data.timestamp;
+
+        // refresh chart otomatis
+        document.getElementById("chart").src = "/chart.png?rnd=" + Math.random();
+    };
+</script>
+
+</body>
+</html>
